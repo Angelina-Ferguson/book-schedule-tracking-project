@@ -9,7 +9,6 @@ class LogIn extends HTMLElement {
     }
     render () {      
         this.innerHTML = `
-        
          <div>
             <h3>Welcome to</h3>
             <h2>Shelf List</h2>
@@ -24,3 +23,4 @@ class LogIn extends HTMLElement {
 }
 
 customElements.define('log-in-page', LogIn);
+

@@ -1,6 +1,6 @@
 import { Router } from "express";
 import cors from 'cors';
-import * as AuthenticationController from "../src/Controllers/AuthenticationController.js";
+import * as AuthenticationController from "../src/controllers/AuthenticationController.js";
 
 const loginRouter = Router();
 

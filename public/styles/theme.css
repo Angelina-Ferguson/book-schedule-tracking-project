@@ -182,3 +182,16 @@ add-shelf-list #book-table {
 add-shelf-list #book-table td{
     padding: 2px;
 }
+
+.screen-centered {
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform: translate(-50%, -50%);
+}
+
+.align-end {
+    display: flex;
+    justify-content: end;
+    
+}

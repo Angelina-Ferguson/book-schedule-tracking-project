@@ -4,6 +4,7 @@ import { drizzle } from 'drizzle-orm/mysql2';
 import mysql from 'mysql2/promise';
 import { eq } from 'drizzle-orm';
 import { users, playlists, books, authors } from '../db/schema.js';
+import * as userQueries from '../db/queries/userQueries/queryInsertUser.js';
 
 const connection = await mysql.createConnection({
   host: process.env.DB_HOST,
@@ -13,12 +14,18 @@ const connection = await mysql.createConnection({
   port: parseInt(process.env.DB_PORT || "3306", 10)
 });
 
-
-
-export function createUser(user) {
-    const db = drizzle(connection);
-    db.insert(users).values(user);
-    console.log("user created: ", user.username)
+export async function createUser(req, res, next) {
+  try {
+    if (req.username != "" && req.password !="" && req.email !="" ){
+      userQueries.queryInsertUser(req);
+      res.send(JSON.stringify({"Response" : "200", "Message": `${req.username} was created successfully!`}))
+    } else {
+      throw new Error("One or more user credential fields are empty.")
+    }
+  }
+  catch (e) {
+    res.send(JSON.stringify({"Response" : "401", "Message": e}))
+  }
 }
 
 export function getUsers() {

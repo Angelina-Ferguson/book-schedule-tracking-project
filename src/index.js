@@ -17,6 +17,9 @@ import './components/CurrentRead.js'
 import './components/NextInQueue.js'
 import './components/ListPreview.js'
 
+//Modal Component
+import './modals/NewAccountModal.js'
+
 // pages
 import './pages/ShelfListCollection.js'
 import './pages/AddShelfList.js'
@@ -50,7 +53,31 @@ async function login () {
 
 }
 
+async function createNewAccount () {
+    const api_url = `http://localhost:8888/routes/users/create-user`
+    fetch(api_url, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({  
+            email: document.querySelector("new-account-modal [name=Email]").value,
+            username: document.querySelector("new-account-modal [name=Username]").value,
+            password: document.querySelector("new-account-modal [name=Password]").value,
+        }),
+    })
+    .then((res) => res.json())
+    .then((data) => console.log(data));
 
+}
 document.querySelector("page-content #log-in-btn").addEventListener("click", async (e) => {
     login()
+});
+
+document.querySelector("page-content #new-acct-btn").addEventListener("click", async (e) => {
+
+    const modal = document.createElement('new-account-modal')
+    modal.querySelector("input [name='create-account']")
+    document.querySelector("page-content").append(modal);
+
 });
